@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>페이메이트 PAYMATE</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <!-- ===== 홈 화면 ===== -->
+    <section id="view-home" class="view active">
+      <header class="home-header">
+        <div class="budget-card">
+          <div class="budget-card-top">
+            <div>
+              <p class="budget-label">3월 자유 예산 잔여</p>
+              <h1 class="budget-amount" id="remaining-budget">1,011,000원</h1>
+              <p class="budget-sub" id="budget-sub-text">예정 포함 시 0원 남음</p>
+            </div>
+            <button class="icon-btn notification-btn" aria-label="알림">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+            </button>
+          </div>
+          <div class="budget-bar-container">
+            <div class="budget-bar">
+              <div class="budget-bar-spent" id="budget-bar-spent" style="width: 16%"></div>
+              <div class="budget-bar-projected" id="budget-bar-projected" style="width: 100%"></div>
+            </div>
+            <div class="budget-bar-labels">
+              <span id="usage-label">사용 16%</span>
+              <span id="projected-label">예상 포함 100%</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="home-content">
+        <div class="spending-summary">
+          <div class="summary-item">
+            <span class="summary-label">이미 사용</span>
+            <span class="summary-amount" id="spent-amount">189,000원</span>
+          </div>
+          <div class="summary-divider"></div>
+          <div class="summary-item">
+            <span class="summary-label">사용 예정</span>
+            <span class="summary-amount" id="pending-amount">2,835,000원</span>
+          </div>
+        </div>
+
+        <div class="todo-section">
+          <div class="todo-header">
+            <h2>소비 To-Do</h2>
+            <button class="icon-btn add-btn" id="add-todo-btn" aria-label="추가">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+            </button>
+          </div>
+          <ul class="todo-list" id="todo-list">
+            <!-- 동적 렌더링 -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- To-Do 추가 모달 -->
+      <div class="modal-overlay" id="add-modal" hidden>
+        <div class="modal">
+          <h3>소비 To-Do 추가</h3>
+          <form id="add-todo-form">
+            <div class="form-group">
+              <label for="todo-name">품목명</label>
+              <input type="text" id="todo-name" placeholder="예: 맥북 프로 M4" required>
+            </div>
+            <div class="form-group">
+              <label for="todo-amount">금액 (원)</label>
+              <input type="number" id="todo-amount" placeholder="예: 2800000" required>
+            </div>
+            <div class="form-group">
+              <label for="todo-category">카테고리</label>
+              <select id="todo-category">
+                <option value="식비">식비</option>
+                <option value="전자기기">전자기기</option>
+                <option value="패션">패션</option>
+                <option value="생활">생활</option>
+                <option value="교통">교통</option>
+                <option value="문화">문화</option>
+                <option value="기타" selected>기타</option>
+              </select>
+            </div>
+            <div class="modal-actions">
+              <button type="button" class="btn btn-secondary" id="cancel-modal">취소</button>
+              <button type="submit" class="btn btn-primary">추가</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AI 코치 화면 ===== -->
+    <section id="view-coach" class="view">
+      <header class="coach-header">
+        <p class="coach-subtitle">AI 소비 코치</p>
+        <h1>나의 <strong>페이메이트</strong>에게<br>물어보세요</h1>
+        <p class="coach-desc">함께 분석해드려요.</p>
+      </header>
+
+      <div class="chat-container" id="chat-container">
+        <div class="chat-messages" id="chat-messages">
+          <!-- 동적 렌더링 -->
+        </div>
+      </div>
+
+      <div class="chat-input-container">
+        <input type="text" id="chat-input" placeholder="살까 말까 고민되는 것을 물어보세요..." class="chat-input">
+        <button class="icon-btn send-btn" id="send-btn" aria-label="전송">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== 리포트 화면 ===== -->
+    <section id="view-report" class="view">
+      <header class="report-header">
+        <p class="report-period" id="report-period">2025년 3월</p>
+        <h1>소비 리포트</h1>
+      </header>
+
+      <div class="report-content">
+        <div class="report-card">
+          <h3>카테고리별 지출</h3>
+          <div class="category-list" id="category-list">
+            <!-- 동적 렌더링 -->
+          </div>
+        </div>
+
+        <div class="report-card">
+          <h3>목표 달성 현황</h3>
+          <div class="goals-list" id="goals-list">
+            <!-- 동적 렌더링 -->
+          </div>
+        </div>
+
+        <div class="report-card">
+          <h3>소비 챌린지</h3>
+          <div class="challenges-list" id="challenges-list">
+            <!-- 동적 렌더링 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 하단 네비게이션 ===== -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-view="home">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <span>홈</span>
+      </button>
+      <button class="nav-item" data-view="coach">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+        <span>AI코치</span>
+      </button>
+      <button class="nav-item" data-view="report">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="20" x2="18" y2="10"/>
+          <line x1="12" y1="20" x2="12" y2="4"/>
+          <line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+        <span>리포트</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
